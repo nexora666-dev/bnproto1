@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blue Nile Restaurant — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --turquoise-deep:   #0E5E5C;
+    --turquoise:        #1C8C86;
+    --turquoise-bright: #2FB8AE;
+    --beige:            #F3E9D4;
+    --beige-warm:       #EADFC3;
+    --ink:              #16302E;
+    --gold:             #B8924C;
+    --paper:            #FBF6EA;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--beige);
+    color:var(--ink);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- background river motif ---------- */
+  .river-texture{
+    position:fixed; inset:0; z-index:-1; opacity:0.05; pointer-events:none;
+    background-image:
+      radial-gradient(circle at 20% 30%, var(--turquoise) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, var(--turquoise-deep) 0%, transparent 40%);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:relative;
+    background:var(--turquoise-deep);
+    color:var(--paper);
+    padding:2.2rem 1.5rem 2.4rem;
+    text-align:center;
+    overflow:hidden;
+  }
+
+  header::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 26px);
+  }
+
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    letter-spacing:0.45em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    color:var(--turquoise-bright);
+    position:relative;
+  }
+
+  h1.brand{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-style:italic;
+    font-size:clamp(2.4rem, 6vw, 3.6rem);
+    line-height:1;
+    margin:0.8rem 0 0.3rem;
+    color:var(--paper);
+    position:relative;
+    letter-spacing:0.01em;
+  }
+
+  .tagline{
+    position:relative;
+    font-size:0.95rem;
+    letter-spacing:0.08em;
+    color:var(--beige);
+    opacity:0.85;
+    max-width:32rem;
+    margin:0 auto;
+  }
+
+  /* the Nile wave signature */
+  .wave-signature{
+    position:relative;
+    width:100%;
+    height:56px;
+    margin-top:1.2rem;
+  }
+  .wave-signature svg{
+    position:absolute;
+    left:50%; transform:translateX(-50%);
+    width:min(560px, 88%);
+    height:56px;
+  }
+
+  .wave-divider{
+    display:flex; align-items:center; justify-content:center;
+    gap:1rem;
+    margin:0 auto 2.2rem;
+    max-width:420px;
+  }
+  .wave-divider svg{ width:120px; height:14px; flex-shrink:0; }
+  .wave-divider .diamond{
+    width:7px; height:7px; background:var(--gold);
+    transform:rotate(45deg); flex-shrink:0;
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--turquoise);
+    box-shadow:0 2px 14px rgba(14,94,92,0.08);
+  }
+  .nav-inner{
+    max-width:1100px; margin:0 auto;
+    display:flex; gap:0.4rem; overflow-x:auto;
+    padding:0.85rem 1.2rem;
+    scrollbar-width:none;
+  }
+  .nav-inner::-webkit-scrollbar{ display:none; }
+  .nav-inner a{
+    white-space:nowrap;
+    text-decoration:none;
+    color:var(--turquoise-deep);
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:0.5rem 0.9rem;
+    border-radius:999px;
+    border:1px solid transparent;
+    transition:all 0.25s ease;
+  }
+  .nav-inner a:hover{
+    background:var(--turquoise-deep);
+    color:var(--paper);
+    border-color:var(--turquoise-deep);
+  }
+
+  /* ---------- main layout ---------- */
+  main{ max-width:1100px; margin:0 auto; padding:3.5rem 1.5rem 6rem; }
+
+  section.category{
+    margin-bottom:4.2rem;
+    scroll-margin-top:5rem;
+  }
+
+  .cat-head{
+    display:flex; align-items:baseline; gap:1rem;
+    margin-bottom:0.4rem;
+  }
+  .cat-number{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.1rem;
+    color:var(--gold);
+  }
+  .cat-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:clamp(1.7rem, 3.4vw, 2.4rem);
+    color:var(--turquoise-deep);
+    letter-spacing:0.01em;
+  }
+  .cat-sub{
+    font-size:0.85rem;
+    color:var(--ink);
+    opacity:0.55;
+    margin:0.3rem 0 1.6rem;
+    font-style:italic;
+    font-family:'Cormorant Garamond', serif;
+  }
+
+  .cat-rule{
+    height:2px;
+    background:linear-gradient(90deg, var(--turquoise-deep) 0, var(--turquoise-bright) 40%, transparent 100%);
+    margin-bottom:1.8rem;
+  }
+
+  .item-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:0.35rem 3rem;
+  }
+  @media (max-width:680px){
+    .item-grid{ grid-template-columns:1fr; }
+  }
+
+  .item{
+    display:flex;
+    align-items:baseline;
+    gap:0.5rem;
+    padding:0.68rem 0;
+    border-bottom:1px dotted rgba(22,48,46,0.22);
+  }
+  .item-name{
+    font-size:1rem;
+    color:var(--ink);
+    font-weight:400;
+  }
+  .item-note{
+    display:block;
+    font-size:0.74rem;
+    color:var(--turquoise-deep);
+    opacity:0.75;
+    font-style:italic;
+    margin-top:0.1rem;
+  }
+  .item-leader{
+    flex:1;
+    border-bottom:1px dotted rgba(22,48,46,0.28);
+    transform:translateY(-4px);
+    min-width:0.6rem;
+  }
+  .item-price{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:1.12rem;
+    color:var(--turquoise-deep);
+    white-space:nowrap;
+  }
+
+  .single-price-note{
+    display:inline-block;
+    margin-top:0.4rem;
+    padding:0.6rem 1.1rem;
+    background:var(--beige-warm);
+    border:1px solid var(--turquoise);
+    border-radius:6px;
+    font-size:0.92rem;
+    color:var(--turquoise-deep);
+  }
+
+  .highlight-card{
+    background:var(--turquoise-deep);
+    color:var(--paper);
+    border-radius:14px;
+    padding:2.2rem 2rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .highlight-card::after{
+    content:"";
+    position:absolute; right:-40px; top:-40px;
+    width:180px; height:180px; border-radius:50%;
+    background:radial-gradient(circle, rgba(47,184,174,0.35), transparent 70%);
+  }
+  .highlight-card .cat-title{ color:var(--paper); }
+  .highlight-card .item-name{ color:var(--paper); }
+  .highlight-card .item-price{ color:var(--turquoise-bright); }
+  .highlight-card .item-leader{ border-bottom:1px dotted rgba(251,246,234,0.35); }
+  .highlight-card .item{ border-bottom:1px dotted rgba(251,246,234,0.2); }
+  .highlight-includes{
+    margin-top:1rem;
+    font-size:0.85rem;
+    line-height:1.7;
+    color:var(--beige);
+    opacity:0.9;
+    position:relative;
+  }
+
+  .coming-soon-note{
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--turquoise-deep);
+    opacity:0.8;
+    padding:2rem 1rem;
+    border:1px dashed var(--turquoise);
+    border-radius:10px;
+    background:var(--paper);
+  }
+
+  footer{
+    background:var(--turquoise-deep);
+    color:var(--beige);
+    text-align:center;
+    padding:3rem 1.5rem;
+  }
+  footer .brand-mini{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.6rem;
+    color:var(--paper);
+    margin-bottom:0.5rem;
+  }
+  footer p{ font-size:0.8rem; opacity:0.75; letter-spacing:0.04em; }
+
+  ::selection{ background:var(--turquoise-bright); color:var(--ink); }
+
+  /* ---------- category modal ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; z-index:200;
+    background:rgba(14,30,29,0.55);
+    backdrop-filter:blur(3px);
+    display:none;
+    align-items:flex-start;
+    justify-content:center;
+    padding:6vh 1.2rem 4vh;
+    overflow-y:auto;
+  }
+  .modal-overlay.open{ display:flex; }
+
+  .modal-box{
+    background:var(--paper);
+    width:100%; max-width:640px;
+    border-radius:16px;
+    border:1px solid var(--turquoise);
+    box-shadow:0 24px 60px rgba(14,30,29,0.35);
+    padding:2.4rem 2rem 2.2rem;
+    position:relative;
+    animation:modal-in 0.28s ease;
+  }
+  @keyframes modal-in{
+    from{ opacity:0; transform:translateY(14px) scale(0.98); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  .modal-close{
+    position:absolute; top:1.1rem; right:1.1rem;
+    width:34px; height:34px; border-radius:50%;
+    background:transparent; border:1px solid var(--turquoise);
+    color:var(--turquoise-deep);
+    font-size:1.1rem; line-height:1;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:all 0.2s ease;
+  }
+  .modal-close:hover{ background:var(--turquoise-deep); color:var(--paper); }
+
+  .modal-box .cat-head{ padding-right:2.5rem; }
+  .modal-box .item-grid{ grid-template-columns:1fr; gap:0; }
+  .modal-box .single-price-note{ margin-top:0.6rem; }
+  .modal-box .coming-soon-note{ margin-top:0.4rem; }
+
+  body.modal-locked{ overflow:hidden; }
+
+  /* ---------- category landing grid ---------- */
+  .cat-grid-intro{
+    text-align:center;
+    margin-bottom:2.6rem;
+  }
+  .eyebrow-dark{
+    font-size:0.72rem;
+    letter-spacing:0.4em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .grid-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:clamp(2rem, 4vw, 2.7rem);
+    color:var(--turquoise-deep);
+    margin:0.5rem 0 0.4rem;
+  }
+  .grid-sub{
+    font-size:0.9rem;
+    color:var(--ink);
+    opacity:0.6;
+    font-style:italic;
+    font-family:'Cormorant Garamond', serif;
+  }
+
+  .category-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1.1rem;
+    margin-bottom:1rem;
+  }
+  @media (max-width:900px){
+    .category-grid{ grid-template-columns:repeat(3, 1fr); }
+  }
+  @media (max-width:620px){
+    .category-grid{ grid-template-columns:repeat(2, 1fr); }
+  }
+
+  .cat-card{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:0.5rem;
+    background:var(--paper);
+    border:1px solid rgba(28,140,134,0.3);
+    border-radius:14px;
+    padding:2rem 1rem 1.6rem;
+    cursor:pointer;
+    font-family:inherit;
+    text-align:center;
+    transition:transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+  }
+  .cat-card:hover{
+    transform:translateY(-5px);
+    border-color:var(--turquoise-deep);
+    box-shadow:0 14px 28px rgba(14,94,92,0.16);
+    background:var(--beige-warm);
+  }
+  .cat-card:focus-visible{
+    outline:2px solid var(--turquoise-deep);
+    outline-offset:3px;
+  }
+  .cat-card-icon{ font-size:2rem; line-height:1; }
+  .cat-card-name{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:1.15rem;
+    color:var(--turquoise-deep);
+  }
+  .cat-card-count{
+    font-size:0.72rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--ink);
+    opacity:0.55;
+  }
+  .cat-card.featured{
+    background:var(--turquoise-deep);
+    border-color:var(--turquoise-deep);
+  }
+  .cat-card.featured .cat-card-name{ color:var(--paper); }
+  .cat-card.featured .cat-card-count{ color:var(--beige); opacity:0.75; }
+  .cat-card.featured:hover{
+    background:var(--turquoise);
+    transform:translateY(-5px);
+  }
+
+  /* ---------- item click affordance ---------- */
+  .modal-box .item{ cursor:pointer; border-radius:8px; transition:background 0.2s ease; padding-left:0.5rem; padding-right:0.5rem; margin:0 -0.5rem; }
+  .modal-box .item:hover{ background:var(--beige-warm); }
+
+  /* ---------- dish detail modal ---------- */
+  .dish-overlay{
+    position:fixed; inset:0; z-index:300;
+    background:rgba(14,30,29,0.65);
+    backdrop-filter:blur(3px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:4vh 1.2rem;
+  }
+  .dish-overlay.open{ display:flex; }
+
+  .dish-box{
+    background:var(--paper);
+    width:100%; max-width:440px;
+    border-radius:18px;
+    border:1px solid var(--turquoise);
+    box-shadow:0 28px 70px rgba(14,30,29,0.4);
+    overflow:hidden;
+    position:relative;
+    animation:modal-in 0.26s ease;
+  }
+
+  .dish-back{
+    position:absolute; top:1rem; left:1rem; z-index:2;
+    width:34px; height:34px; border-radius:50%;
+    background:rgba(251,246,234,0.9); border:1px solid var(--turquoise);
+    color:var(--turquoise-deep); font-size:1rem;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+  }
+  .dish-back:hover{ background:var(--turquoise-deep); color:var(--paper); }
+
+  .dish-image{
+    width:100%; height:210px;
+    background:linear-gradient(160deg, var(--turquoise-deep), var(--turquoise));
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .dish-image::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 22px);
+  }
+  .dish-image svg{ width:120px; height:120px; position:relative; }
+
+  .dish-body{ padding:1.6rem 1.8rem 2rem; }
+  .dish-name{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:1.5rem;
+    color:var(--turquoise-deep);
+    line-height:1.2;
+  }
+  .dish-price{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:1.15rem;
+    color:var(--gold);
+    margin-top:0.15rem;
+  }
+  .dish-desc-label{
+    margin-top:1.1rem;
+    font-size:0.7rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--turquoise);
+    opacity:0.8;
+  }
+  .dish-desc{
+    margin-top:0.4rem;
+    font-size:0.96rem;
+    line-height:1.6;
+    color:var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<div class="river-texture"></div>
+
+<header>
+  <div class="eyebrow">Est. on the banks of flavor</div>
+  <h1 class="brand">Blue Nile</h1>
+  <div class="tagline">Irani grills, tandoori fire &amp; Chinese wok — one river, every current</div>
+  <div class="wave-signature">
+    <svg viewBox="0 0 680 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 40 C 60 10, 110 70, 170 40 S 280 10, 340 40 S 450 70, 510 40 S 620 10, 680 40"
+            stroke="#2FB8AE" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+      <path d="M0 50 C 60 20, 110 80, 170 50 S 280 20, 340 50 S 450 80, 510 50 S 620 20, 680 50"
+            stroke="#B8924C" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+    </svg>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" data-target="signature">Signature</a>
+    <a href="#" data-target="irani">Irani Specials</a>
+    <a href="#" data-target="tandoori">Tandoori &amp; Kebabs</a>
+    <a href="#" data-target="chicken">Chicken</a>
+    <a href="#" data-target="roti">Roti</a>
+    <a href="#" data-target="veg">Veg</a>
+    <a href="#" data-target="vegstarters">Veg Starters</a>
+    <a href="#" data-target="vegchinese">Veg Chinese</a>
+    <a href="#" data-target="nonvegstarters">Non-Veg Starters</a>
+    <a href="#" data-target="nonvegnoodles">Non-Veg Noodles</a>
+    <a href="#" data-target="nonvegrice">Non-Veg Rice</a>
+    <a href="#" data-target="more">More</a>
+  </div>
+</nav>
+
+<main>
+
+  <div class="cat-grid-intro">
+    <span class="eyebrow-dark">Choose a course</span>
+    <h2 class="grid-title">Explore the Menu</h2>
+    <p class="grid-sub">Tap a category to open its full listing</p>
+  </div>
+
+  <div class="category-grid">
+    <button class="cat-card featured" data-target="signature">
+      <span class="cat-card-icon">🍚</span>
+      <span class="cat-card-name">Signature Biryani</span>
+      <span class="cat-card-count">Made to order</span>
+    </button>
+    <button class="cat-card" data-target="irani">
+      <span class="cat-card-icon">🔥</span>
+      <span class="cat-card-name">Irani Specials</span>
+      <span class="cat-card-count">2 items</span>
+    </button>
+    <button class="cat-card" data-target="tandoori">
+      <span class="cat-card-icon">🍢</span>
+      <span class="cat-card-name">Tandoori &amp; Kebabs</span>
+      <span class="cat-card-count">15 items</span>
+    </button>
+    <button class="cat-card" data-target="chicken">
+      <span class="cat-card-icon">🍗</span>
+      <span class="cat-card-name">Chicken</span>
+      <span class="cat-card-count">9 items</span>
+    </button>
+    <button class="cat-card" data-target="roti">
+      <span class="cat-card-icon">🫓</span>
+      <span class="cat-card-name">Roti</span>
+      <span class="cat-card-count">11 items</span>
+    </button>
+    <button class="cat-card" data-target="veg">
+      <span class="cat-card-icon">🥘</span>
+      <span class="cat-card-name">Veg</span>
+      <span class="cat-card-count">16 items</span>
+    </button>
+    <button class="cat-card" data-target="vegstarters">
+      <span class="cat-card-icon">🥗</span>
+      <span class="cat-card-name">Veg Starters</span>
+      <span class="cat-card-count">9 items</span>
+    </button>
+    <button class="cat-card" data-target="vegchinese">
+      <span class="cat-card-icon">🍜</span>
+      <span class="cat-card-name">Veg Chinese</span>
+      <span class="cat-card-count">Noodles &amp; Rice</span>
+    </button>
+    <button class="cat-card" data-target="nonvegstarters">
+      <span class="cat-card-icon">🍤</span>
+      <span class="cat-card-name">Non-Veg Starters</span>
+      <span class="cat-card-count">15 items</span>
+    </button>
+    <button class="cat-card" data-target="nonvegnoodles">
+      <span class="cat-card-icon">🥢</span>
+      <span class="cat-card-name">Non-Veg Noodles</span>
+      <span class="cat-card-count">4 items</span>
+    </button>
+    <button class="cat-card" data-target="nonvegrice">
+      <span class="cat-card-icon">🍛</span>
+      <span class="cat-card-name">Non-Veg Rice</span>
+      <span class="cat-card-count">10 items</span>
+    </button>
+    <button class="cat-card" data-target="more">
+      <span class="cat-card-icon">🍰</span>
+      <span class="cat-card-name">Shawarma &amp; More</span>
+      <span class="cat-card-count">Ask your server</span>
+    </button>
+  </div>
+
+  <div id="source-sections" style="display:none;">
+
+  <!-- SIGNATURE -->
+  <section class="category" id="signature">
+    <div class="cat-head"><span class="cat-number">I.</span><span class="cat-title">Make to Order — The Centrepiece</span></div>
+    <p class="cat-sub">Prepared fresh, to your table's timing</p>
+    <div class="highlight-card">
+      <div class="cat-head"><span class="cat-title">Mutton Raan Biryani <em style="font-weight:500;font-size:1rem;opacity:0.8;">(with Potatoes), 1 Kg</em></span></div>
+      <div class="item" style="border:none;">
+        <span class="item-leader"></span>
+        <span class="item-price">₹4400</span>
+      </div>
+      <div class="highlight-includes">
+        Served with Gravy (750 ml) · Raita (750 ml) · Tandoori Salad · Onion &amp; Lemon · Green Chutney · 4 Cold Drinks
+      </div>
+    </div>
+  </section>
+
+  <!-- IRANI -->
+  <section class="category" id="irani">
+    <div class="cat-head"><span class="cat-number">II.</span><span class="cat-title">Irani Specials</span></div>
+    <div class="cat-rule"></div>
+    <div class="item-grid">
+      <div class="item" data-desc="Minced mutton skewers spiced with onion, grilled Irani-style over charcoal." data-icon="kebab"><span class="item-name">Irani Mutton Koobideh Kebab <span class="item-note">4 pcs</span></span><span class="item-leader"></span><span class="item-price">₹600</span></div>
+      <div class="item" data-desc="Charcoal-grilled minced mutton skewers served with buttered saffron rice." data-icon="kebab"><span class="item-name">Irani Mutton Koobideh Kebab with Rice <span class="item-note">3 pcs</span></span><span class="item-leader"></span><span class="item-price">₹655</span></div>
+    </div>
+  </section>
+
+  <!-- TANDOORI & KEBABS -->
+  <section class="category" id="tandoori">
+    <div class="cat-head"><span class="cat-number">III.</span><span class="cat-title">Tandoori &amp; Kebabs</span></div>
+    <div class="cat-rule"></div>
+    <div class="item-grid">
+      <div class="item" data-desc="Whole pomfret marinated in yogurt and tandoori spices, roasted in the clay oven." data-icon="tandoori"><span class="item-name">Tandoori Fish <span class="item-note">Full Pomfret</span></span><span class="item-leader"></span><span class="item-price">₹610</span></div>
+      <div class="item" data-desc="Bone-in chicken marinated in yogurt, chilli and spices, roasted in the tandoor." data-icon="tandoori"><span class="item-name">Tandoori Chicken <span class="item-note">Full, 4 pcs</span></span><span class="item-leader"></span><span class="item-price">₹605</span></div>
+      <div class="item" data-desc="Whole chicken marinated and slow-roasted on the rotisserie until juicy and charred." data-icon="tandoori"><span class="item-name">Rotisserie Chicken <span class="item-note">Full, 4 pcs</span></span><span class="item-leader"></span><span class="item-price">₹605</span></div>
+      <div class="item" data-desc="Minced mutton blended with herbs and spices, skewered and grilled over fire." data-icon="tandoori"><span class="item-name">Mutton Seekh Kebab <span class="item-note">4 pcs</span></span><span class="item-leader"></span><span class="item-price">₹585</span></div>
+      <div class="item" data-desc="Boneless chicken marinated in cream, cheese and mild spices, grilled to a soft char." data-icon="tandoori"><span class="item-name">Chicken Malai Tikka <span class="item-note">8 pcs</span></span><span class="item-leader"></span><span class="item-price">₹505</span></div>
+      <div class="item" data-desc="Boneless chicken marinated in a green herb and mint marinade, chargrilled." data-icon="tandoori"><span class="item-name">Chicken Pahadi Kebab <span class="item-note">8 pcs</span></span><span class="item-leader"></span><span class="item-price">₹505</span></div>
+      <div class="item" data-desc="Boneless chicken marinated in yogurt and spices, roasted in the tandoor." data-icon="tandoori"><span class="item-name">Chicken Tikka <span class="item-note">8 pcs</span></span><span class="item-leader"></span><span class="item-price">₹500</span></div>
+      <div class="item" data-desc="Silky boneless chicken marinated in cream and cashew paste, mildly spiced." data-icon="tandoori"><span class="item-name">Reshmi Kebab <span class="item-note">8 pcs</span></span><span class="item-leader"></span><span class="item-price">₹500</span></div>
+      <div class="item" data-desc="Chicken drumsticks marinated in spiced yogurt and roasted till smoky." data-icon="tandoori"><span class="item-name">Special Tangdi Kebab <span class="item-note">2 pcs</span></span><span class="item-leader"></span><span class="item-price">₹495</span></div>
+      <div class="item" data-desc="Minced chicken blended with spices and herbs, skewered and grilled." data-icon="tandoori"><span class="item-name">Chicken Seekh Kebab <span class="item-note">4 pcs</span></span><span class="item-leader"></span><span class="item-price">₹500</span></div>
+      <div class="item" data-desc="Chicken wings marinated in tandoori spice and roasted till crisp and smoky." data-icon="tandoori"><span class="item-name">Chicken Wings <span class="item-note">8 pcs</span></span><span class="item-leader"></span><span class="item-price">₹455</span></div>
+      <div class="item" data-desc="Paneer cubes marinated in a green herb marinade and grilled in the tandoor." data-icon="tandoori"><span class="item-name">Paneer Pahadi Tikka <span class="item-note">6 pcs</span></span><span class="item-leader"></span><span class="item-price">₹450</span></div>
+      <div class="item" data-desc="Paneer cubes marinated in yogurt and spices, skewered with peppers and onion, grilled." data-icon="tandoori"><span class="item-name">Paneer Tikka <span class="item-note">6 pcs</span></span><span class="item-leader"></span><span class="item-price">₹450</span></div>
+      <div class="item" data-desc="Whole chicken marinated and slow-roasted on the rotisserie until juicy and charred." data-icon="tandoori"><span class="item-name">Rotisserie Chicken <span class="item-note">Half</span></span><span class="item-leader"></span><span class="item-price">₹440</span></div>
+      <div class="item" data-desc="Bone-in chicken marinated in yogurt, chilli and spices, roasted in the tandoor." data-icon="tandoori"><span class="item-name">Tandoori Chicken <span class="item-note">Half</span></span><span class="item-leader"></span><span class="item-price">₹440</span></div>
+    </div>
+  </section>
+
+  <!-- CHICKEN -->
+  <section class="category" id="chicken">
+    <div class="cat-head"><span class="cat-number">IV.</span><span class="cat-title">Chicken</span></div>
+    <div class="cat-rule"></div>
+    <div class="item-grid">
+      <div class="item" data-desc="House-special chicken curry simmered in the Blue Nile's own blend of spices." data-icon="curry"><span class="item-name">Blue Nile Chicken</span><span class="item-leader"></span><span class="item-price">₹560</span></div>
+      <div class="item" data-desc="Chicken tossed in a dry, spicy chilli masala with onions and peppers." data-icon="curry"><span class="item-name">Chicken Chilly Fry</span><span class="item-leader"></span><span class="item-price">₹555</span></div>
+      <div class="item" data-desc="Grilled chicken tikka simmered in a creamy spiced tomato gravy." data-icon="curry"><span class="item-name">Chicken Tikka Masala</span><span class="item-leader"></span><span class="item-price">₹555</span></div>
+      <div class="item" data-desc="Boneless chicken simmered in a velvety tomato-butter gravy with cream." data-icon="curry"><span class="item-name">Butter Chicken Boneless</span><span class="item-leader"></span><span class="item-price">₹555</span></div>
+      <div class="item" data-desc="Chicken cooked in a classic onion-tomato masala with warm spices." data-icon="curry"><span class="item-name">Chicken Masala</span><span class="item-leader"></span><span class="item-price">₹555</span></div>
+      <div class="item" data-desc="Chicken simmered in a spiced pureed spinach gravy." data-icon="curry"><span class="item-name">Chicken Saagwala</span><span class="item-leader"></span><span class="item-price">₹555</span></div>
+      <div class="item" data-desc="Chicken cooked in a fiery Kolhapuri-style masala with coconut and red chillies." data-icon="curry"><span class="item-name">Chicken Kolhapuri</span><span class="item-leader"></span><span class="item-price">₹555</span></div>
+      <div class="item" data-desc="Minced chicken cooked with onions, tomatoes and warm spices." data-icon="curry"><span class="item-name">Chicken Kheema</span><span class="item-leader"></span><span class="item-price">₹465</span></div>
+      <div class="item" data-desc="Side portion of the house curry gravy, perfect with rice or roti." data-icon="curry"><span class="item-name">Gravy</span><span class="item-leader"></span><span class="item-price">₹215</span></div>
+    </div>
+  </section>
+
+  <!-- ROTI -->
+  <section class="category" id="roti">
+    <div class="cat-head"><span class="cat-number">V.</span><span class="cat-title">Roti</span></div>
+    <div class="cat-rule"></div>
+    <div class="item-grid">
+      <div class="item" data-desc="Tandoor-baked naan stuffed with garlic and melted cheese." data-icon="bread"><span class="item-name">Garlic Cheese Naan</span><span class="item-leader"></span><span class="item-price">₹166</span></div>
+      <div class="item" data-desc="Tandoor-baked naan topped with fresh garlic and butter." data-icon="bread"><span class="item-name">Garlic Naan</span><span class="item-leader"></span><span class="item-price">₹149</span></div>
+      <div class="item" data-desc="Soft tandoor-baked naan brushed with butter." data-icon="bread"><span class="item-name">Butter Naan</span><span class="item-leader"></span><span class="item-price">₹104</span></div>
+      <div class="item" data-desc="Flaky, layered Kerala-style paratha brushed with butter." data-icon="bread"><span class="item-name">Kerala Butter Paratha</span><span class="item-leader"></span><span class="item-price">₹104</span></div>
+      <div class="item" data-desc="Whole wheat Kerala-style layered paratha brushed with butter." data-icon="bread"><span class="item-name">Kerala Wheat Butter Paratha</span><span class="item-leader"></span><span class="item-price">₹104</span></div>
+      <div class="item" data-desc="Classic flaky, layered Kerala-style paratha." data-icon="bread"><span class="item-name">Kerala Paratha</span><span class="item-leader"></span><span class="item-price">₹95</span></div>
+      <div class="item" data-desc="Whole wheat version of the flaky Kerala-style paratha." data-icon="bread"><span class="item-name">Kerala Wheat Paratha</span><span class="item-leader"></span><span class="item-price">₹95</span></div>
+      <div class="item" data-desc="Whole wheat tandoor roti brushed with butter." data-icon="bread"><span class="item-name">Butter Roti</span><span class="item-leader"></span><span class="item-price">₹95</span></div>
+      <div class="item" data-desc="Classic soft tandoor-baked leavened bread." data-icon="bread"><span class="item-name">Naan</span><span class="item-leader"></span><span class="item-price">₹95</span></div>
+      <div class="item" data-desc="Whole wheat bread baked fresh in the tandoor." data-icon="bread"><span class="item-name">Tandoori Roti</span><span class="item-leader"></span><span class="item-price">₹88</span></div>
+      <div class="item" data-desc="Two slices of soft everyday bread." data-icon="bread"><span class="item-name">Bread Slice <span class="item-note">2 pcs</span></span><span class="item-leader"></span><span class="item-price">₹22</span></div>
+    </div>
+  </section>
+
+  <!-- VEG -->
+  <section class="category" id="veg">
+    <div class="cat-head"><span class="cat-number">VI.</span><span class="cat-title">Veg</span></div>
+    <div class="cat-rule"></div>
+    <div class="item-grid">
+      <div class="item" data-desc="Grilled paneer cubes simmered in a creamy spiced tomato gravy." data-icon="curry"><span class="item-name">Paneer Tikka Masala</span><span class="item-leader"></span><span class="item-price">₹460</span></div>
+      <div class="item" data-desc="Mixed vegetables in a creamy, mildly sweet tomato-butter gravy." data-icon="curry"><span class="item-name">Vegetable Makhani</span><span class="item-leader"></span><span class="item-price">₹410</span></div>
+      <div class="item" data-desc="Paneer cubes in a rich, creamy tomato-butter gravy." data-icon="curry"><span class="item-name">Paneer Makhanwala</span><span class="item-leader"></span><span class="item-price">₹410</span></div>
+      <div class="item" data-desc="Mixed vegetables cooked in a spicy Kolhapuri-style masala." data-icon="curry"><span class="item-name">Vegetable Kolhapuri</span><span class="item-leader"></span><span class="item-price">₹410</span></div>
+      <div class="item" data-desc="Paneer cubes in a smooth, spiced spinach gravy." data-icon="curry"><span class="item-name">Palak Paneer</span><span class="item-leader"></span><span class="item-price">₹410</span></div>
+      <div class="item" data-desc="Potatoes cooked in a smooth, spiced spinach gravy." data-icon="curry"><span class="item-name">Aaloo Palak</span><span class="item-leader"></span><span class="item-price">₹410</span></div>
+      <div class="item" data-desc="Pureed spinach cooked with garlic and mild spices." data-icon="curry"><span class="item-name">Plain Palak</span><span class="item-leader"></span><span class="item-price">₹410</span></div>
+      <div class="item" data-desc="Potatoes and green peas simmered in a spiced tomato gravy." data-icon="curry"><span class="item-name">Aaloo Mutter / Mutter Masala</span><span class="item-leader"></span><span class="item-price">₹410</span></div>
+      <div class="item" data-desc="Green peas and paneer in a spiced onion-tomato gravy." data-icon="curry"><span class="item-name">Mutter Paneer Masala</span><span class="item-leader"></span><span class="item-price">₹410</span></div>
+      <div class="item" data-desc="Seasonal vegetables simmered in a lightly spiced curry gravy." data-icon="curry"><span class="item-name">Mixed Veg Curry</span><span class="item-leader"></span><span class="item-price">₹410</span></div>
+      <div class="item" data-desc="Mushrooms cooked in a spiced onion-tomato masala." data-icon="curry"><span class="item-name">Mushroom Masala</span><span class="item-leader"></span><span class="item-price">₹410</span></div>
+      <div class="item" data-desc="Chickpeas simmered in a tangy, spiced onion-tomato gravy." data-icon="curry"><span class="item-name">Chana Masala</span><span class="item-leader"></span><span class="item-price">₹405</span></div>
+      <div class="item" data-desc="Crumbled paneer scrambled with onions, tomatoes and mild spices." data-icon="curry"><span class="item-name">Paneer Bhurji</span><span class="item-leader"></span><span class="item-price">₹385</span></div>
+      <div class="item" data-desc="Yellow lentils tempered with butter, cumin and garlic." data-icon="curry"><span class="item-name">Dal Butter Fry</span><span class="item-leader"></span><span class="item-price">₹365</span></div>
+      <div class="item" data-desc="Yellow lentils tempered with cumin, garlic and spices." data-icon="curry"><span class="item-name">Dal Fry</span><span class="item-leader"></span><span class="item-price">₹360</span></div>
+      <div class="item" data-desc="Crisp golden fried potato fingers, lightly salted." data-icon="curry"><span class="item-name">French Fries</span><span class="item-leader"></span><span class="item-price">₹330</span></div>
+    </div>
+  </section>
+
+  <!-- VEG STARTERS -->
+  <section class="category" id="vegstarters">
+    <div class="cat-head"><span class="cat-number">VII.</span><span class="cat-title">Veg Starters</span></div>
+    <div class="cat-rule"></div>
+    <div class="item-grid">
+      <div class="item" data-desc="Paneer tossed in a buttery garlic sauce with peppers." data-icon="starter"><span class="item-name">Paneer Butter Garlic</span><span class="item-leader"></span><span class="item-price">₹405</span></div>
+      <div class="item" data-desc="Mushrooms tossed in a buttery garlic sauce." data-icon="starter"><span class="item-name">Mushroom Butter Garlic</span><span class="item-leader"></span><span class="item-price">₹405</span></div>
+      <div class="item" data-desc="Crisp fried mushrooms tossed in a spicy South Indian style sauce." data-icon="starter"><span class="item-name">Mushroom 65</span><span class="item-leader"></span><span class="item-price">₹405</span></div>
+      <div class="item" data-desc="Fried paneer tossed in a tangy Indo-Chinese Manchurian sauce." data-icon="starter"><span class="item-name">Paneer Manchurian</span><span class="item-leader"></span><span class="item-price">₹405</span></div>
+      <div class="item" data-desc="Fried paneer tossed with peppers, onions and chilli sauce." data-icon="starter"><span class="item-name">Paneer Chilli</span><span class="item-leader"></span><span class="item-price">₹405</span></div>
+      <div class="item" data-desc="Crisp fried cauliflower tossed in a spicy South Indian style sauce." data-icon="starter"><span class="item-name">Gobhi 65</span><span class="item-leader"></span><span class="item-price">₹405</span></div>
+      <div class="item" data-desc="Crisp rolls stuffed with mixed vegetables, served with dip." data-icon="starter"><span class="item-name">Veg Spring Roll</span><span class="item-leader"></span><span class="item-price">₹405</span></div>
+      <div class="item" data-desc="Fried vegetable dumplings tossed in a tangy Manchurian sauce." data-icon="starter"><span class="item-name">Veg Manchurian</span><span class="item-leader"></span><span class="item-price">₹405</span></div>
+      <div class="item" data-desc="Fried cauliflower tossed in a tangy Indo-Chinese Manchurian sauce." data-icon="starter"><span class="item-name">Gobhi Manchurian</span><span class="item-leader"></span><span class="item-price">₹405</span></div>
+    </div>
+  </section>
+
+  <!-- VEG CHINESE -->
+  <section class="category" id="vegchinese">
+    <div class="cat-head"><span class="cat-number">VIII.</span><span class="cat-title">Veg Chinese — Noodles &amp; Rice</span></div>
+    <div class="cat-rule"></div>
+    <span class="single-price-note">All items — ₹450</span>
+  </section>
+
+  <!-- NON VEG STARTERS -->
+  <section class="category" id="nonvegstarters">
+    <div class="cat-head"><span class="cat-number">IX.</span><span class="cat-title">Non-Veg Starters</span></div>
+    <div class="cat-rule"></div>
+    <div class="item-grid">
+      <div class="item" data-desc="Assorted vegetables tossed in a buttery garlic sauce." data-icon="starter"><span class="item-name">Mix Butter Garlic <span class="item-note">Vegetable Mix</span></span><span class="item-leader"></span><span class="item-price">₹555</span></div>
+      <div class="item" data-desc="Chicken tossed in a buttery garlic sauce with peppers." data-icon="starter"><span class="item-name">Butter Garlic Chicken</span><span class="item-leader"></span><span class="item-price">₹545</span></div>
+      <div class="item" data-desc="Skewered prawns grilled with peppers and onions, shashlik-style." data-icon="starter"><span class="item-name">Prawns Shashlik</span><span class="item-leader"></span><span class="item-price">₹560</span></div>
+      <div class="item" data-desc="Skewered chicken grilled with peppers and onions, shashlik-style." data-icon="starter"><span class="item-name">Chicken Shashlik</span><span class="item-leader"></span><span class="item-price">₹560</span></div>
+      <div class="item" data-desc="A Blue Nile kitchen favourite, prepared fresh to order." data-icon="starter"><span class="item-name">Hot &amp; Sweet Prawns</span><span class="item-leader"></span><span class="item-price">₹550</span></div>
+      <div class="item" data-desc="A Blue Nile kitchen favourite, prepared fresh to order." data-icon="starter"><span class="item-name">Hot &amp; Sweet Fish</span><span class="item-leader"></span><span class="item-price">₹550</span></div>
+      <div class="item" data-desc="Prawns tossed in a buttery garlic sauce." data-icon="starter"><span class="item-name">Prawns Butter Garlic</span><span class="item-leader"></span><span class="item-price">₹550</span></div>
+      <div class="item" data-desc="A Blue Nile kitchen favourite, prepared fresh to order." data-icon="starter"><span class="item-name">Hot &amp; Sweet Chicken</span><span class="item-leader"></span><span class="item-price">₹540</span></div>
+      <div class="item" data-desc="Chicken wings tossed in a fiery hot sauce." data-icon="starter"><span class="item-name">Hot Wings</span><span class="item-leader"></span><span class="item-price">₹530</span></div>
+      <div class="item" data-desc="Crisp fried prawns tossed in a spicy South Indian style sauce." data-icon="starter"><span class="item-name">Prawns 65</span><span class="item-leader"></span><span class="item-price">₹535</span></div>
+      <div class="item" data-desc="Soya chunks and chicken tossed in a spicy chilli fry masala." data-icon="starter"><span class="item-name">Soya Chicken Chilli Fry</span><span class="item-leader"></span><span class="item-price">₹530</span></div>
+      <div class="item" data-desc="Frenched chicken wings, fried and tossed in a spicy sauce." data-icon="starter"><span class="item-name">Chicken Lollypop</span><span class="item-leader"></span><span class="item-price">₹525</span></div>
+      <div class="item" data-desc="Fried chicken tossed in a tangy Indo-Chinese Manchurian sauce." data-icon="starter"><span class="item-name">Chicken Manchurian</span><span class="item-leader"></span><span class="item-price">₹530</span></div>
+      <div class="item" data-desc="Fried chicken tossed with fresh ginger and spring onion." data-icon="starter"><span class="item-name">Ginger Chicken</span><span class="item-leader"></span><span class="item-price">₹525</span></div>
+      <div class="item" data-desc="Crisp fried chicken tossed in a spicy South Indian style sauce." data-icon="starter"><span class="item-name">Chicken 65</span><span class="item-leader"></span><span class="item-price">₹530</span></div>
+    </div>
+  </section>
+
+  <!-- NON VEG CHINESE NOODLES -->
+  <section class="category" id="nonvegnoodles">
+    <div class="cat-head"><span class="cat-number">X.</span><span class="cat-title">Non-Veg Chinese Noodles</span></div>
+    <div class="cat-rule"></div>
+    <div class="item-grid">
+      <div class="item" data-desc="Wok-tossed noodles with chicken in a fiery Schezwan sauce." data-icon="noodles"><span class="item-name">Chicken Schezwan Noodles</span><span class="item-leader"></span><span class="item-price">₹550</span></div>
+      <div class="item" data-desc="Wok-tossed Hakka-style noodles with chicken and vegetables." data-icon="noodles"><span class="item-name">Chicken Hakka Noodles</span><span class="item-leader"></span><span class="item-price">₹545</span></div>
+      <div class="item" data-desc="Stir-fried chowmein noodles with chicken and vegetables." data-icon="noodles"><span class="item-name">Chicken Chowmein</span><span class="item-leader"></span><span class="item-price">₹545</span></div>
+      <div class="item" data-desc="Crisp fried noodles topped with a chicken and vegetable gravy." data-icon="noodles"><span class="item-name">Chicken American Chopsuey</span><span class="item-leader"></span><span class="item-price">₹545</span></div>
+    </div>
+  </section>
+
+  <!-- NON VEG CHINESE RICE -->
+  <section class="category" id="nonvegrice">
+    <div class="cat-head"><span class="cat-number">XI.</span><span class="cat-title">Non-Veg Chinese Rice</span></div>
+    <div class="cat-rule"></div>
+    <div class="item-grid">
+      <div class="item" data-desc="Wok-tossed rice with mixed non-veg in a fiery Schezwan sauce." data-icon="rice"><span class="item-name">Mixed Schezwan Fried Rice</span><span class="item-leader"></span><span class="item-price">₹560</span></div>
+      <div class="item" data-desc="Wok-tossed rice with a mix of chicken, prawns and egg." data-icon="rice"><span class="item-name">Mixed Fried Rice</span><span class="item-leader"></span><span class="item-price">₹555</span></div>
+      <div class="item" data-desc="Wok-tossed rice with prawns in a fiery Schezwan sauce." data-icon="rice"><span class="item-name">Prawns Schezwan Fried Rice</span><span class="item-leader"></span><span class="item-price">₹550</span></div>
+      <div class="item" data-desc="Wok-tossed rice with fish in a fiery Schezwan sauce." data-icon="rice"><span class="item-name">Fish Schezwan Fried Rice</span><span class="item-leader"></span><span class="item-price">₹550</span></div>
+      <div class="item" data-desc="Wok-tossed rice with chicken in a fiery Schezwan sauce." data-icon="rice"><span class="item-name">Chicken Schezwan Fried Rice</span><span class="item-leader"></span><span class="item-price">₹540</span></div>
+      <div class="item" data-desc="Wok-tossed rice with fish and vegetables." data-icon="rice"><span class="item-name">Fish Fried Rice</span><span class="item-leader"></span><span class="item-price">₹540</span></div>
+      <div class="item" data-desc="Wok-tossed rice with prawns and vegetables." data-icon="rice"><span class="item-name">Prawns Fried Rice</span><span class="item-leader"></span><span class="item-price">₹540</span></div>
+      <div class="item" data-desc="Wok-tossed rice with chicken and vegetables." data-icon="rice"><span class="item-name">Chicken Fried Rice</span><span class="item-leader"></span><span class="item-price">₹540</span></div>
+      <div class="item" data-desc="Wok-tossed rice with egg in a fiery Schezwan sauce." data-icon="rice"><span class="item-name">Egg Schezwan Fried Rice</span><span class="item-leader"></span><span class="item-price">₹450</span></div>
+      <div class="item" data-desc="Wok-tossed rice with scrambled egg and vegetables." data-icon="rice"><span class="item-name">Egg Fried Rice</span><span class="item-leader"></span><span class="item-price">₹445</span></div>
+    </div>
+  </section>
+
+  <!-- MORE -->
+  <section class="category" id="more">
+    <div class="cat-head"><span class="cat-number">XII.</span><span class="cat-title">Shawarma, Wraps &amp; More</span></div>
+    <div class="cat-rule"></div>
+    <div class="coming-soon-note">
+      Shawarma · Wraps · Soups · Desserts · Ice Shakes · Ice Creams · Kulfi · Baklava · Hot &amp; Cold Sips · Bakery Pack<br>
+      Ask your server for today's selection and prices.
+    </div>
+  </section>
+
+  </div>
+
+</main>
+
+<footer>
+  <div class="brand-mini">Blue Nile</div>
+  <p>Prices are per plate unless noted otherwise · Taxes as applicable</p>
+</footer>
+
+<div class="modal-overlay" id="category-modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-content">
+    <button class="modal-close" id="modal-close-btn" aria-label="Close">&times;</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<div class="dish-overlay" id="dish-modal" aria-hidden="true">
+  <div class="dish-box" role="dialog" aria-modal="true">
+    <button class="dish-back" id="dish-back-btn" aria-label="Back">&larr;</button>
+    <div class="dish-image" id="dish-image"></div>
+    <div class="dish-body">
+      <div class="dish-name" id="dish-name"></div>
+      <div class="dish-price" id="dish-price"></div>
+      <div class="dish-desc-label">What's in it</div>
+      <div class="dish-desc" id="dish-desc"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var overlay   = document.getElementById('category-modal');
+    var modalBody = document.getElementById('modal-content');
+    var closeBtn  = document.getElementById('modal-close-btn');
+    var navLinks  = document.querySelectorAll('.nav-inner a[data-target], .cat-card[data-target]');
+
+    var dishOverlay = document.getElementById('dish-modal');
+    var dishImage    = document.getElementById('dish-image');
+    var dishName     = document.getElementById('dish-name');
+    var dishPrice    = document.getElementById('dish-price');
+    var dishDesc     = document.getElementById('dish-desc');
+    var dishBackBtn  = document.getElementById('dish-back-btn');
+
+    var ICONS = {
+      biryani: '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="82" rx="42" ry="14" fill="#F3E9D4"/><path d="M22 82c0-18 17-32 38-32s38 14 38 32" fill="#EADFC3"/><path d="M60 30c-4 8-10 10-10 18s6 10 10 10 10-4 10-10-6-10-10-18z" fill="#B8924C"/><circle cx="44" cy="60" r="3" fill="#0E5E5C"/><circle cx="72" cy="58" r="3" fill="#0E5E5C"/><circle cx="58" cy="68" r="3" fill="#0E5E5C"/><path d="M22 82c0-18 17-32 38-32s38 14 38 32" stroke="#0E5E5C" stroke-width="2"/></svg>',
+      kebab: '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="30" y1="20" x2="90" y2="100" stroke="#B8924C" stroke-width="4" stroke-linecap="round"/><rect x="42" y="30" width="24" height="16" rx="4" transform="rotate(35 54 38)" fill="#0E5E5C"/><rect x="54" y="48" width="24" height="16" rx="4" transform="rotate(35 66 56)" fill="#1C8C86"/><rect x="66" y="66" width="24" height="16" rx="4" transform="rotate(35 78 74)" fill="#0E5E5C"/><rect x="78" y="84" width="20" height="14" rx="4" transform="rotate(35 88 91)" fill="#2FB8AE"/></svg>',
+      tandoori: '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="60" rx="34" ry="26" fill="#B8924C"/><path d="M40 55c4-14 12-20 20-20s16 6 20 20" stroke="#0E5E5C" stroke-width="3" fill="none"/><circle cx="46" cy="58" r="3" fill="#0E5E5C"/><circle cx="74" cy="58" r="3" fill="#0E5E5C"/><path d="M46 74c6 6 22 6 28 0" stroke="#0E5E5C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+      curry: '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="70" rx="38" ry="22" fill="#0E5E5C"/><ellipse cx="60" cy="64" rx="32" ry="16" fill="#B8924C"/><circle cx="48" cy="62" r="4" fill="#F3E9D4"/><circle cx="66" cy="58" r="4" fill="#F3E9D4"/><circle cx="76" cy="66" r="4" fill="#F3E9D4"/><path d="M30 70h60" stroke="#F3E9D4" stroke-width="3" stroke-linecap="round"/></svg>',
+      bread: '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M25 70c0-22 16-40 35-40s35 18 35 40c0 8-70 8-70 0z" fill="#EADFC3" stroke="#B8924C" stroke-width="2"/><path d="M45 45c-4 8-4 16 0 22M60 40c-3 10-3 18 0 26M75 45c4 8 4 16 0 22" stroke="#B8924C" stroke-width="2" stroke-linecap="round"/></svg>',
+      starter: '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="80" rx="36" ry="10" fill="#EADFC3"/><circle cx="48" cy="60" r="12" fill="#B8924C"/><circle cx="68" cy="55" r="10" fill="#0E5E5C"/><circle cx="60" cy="72" r="9" fill="#1C8C86"/></svg>',
+      noodles: '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="78" rx="38" ry="16" fill="#0E5E5C"/><path d="M32 70c6-10 4-20 10-28M50 66c6-12 2-22 8-32M70 66c6-12 4-22 10-30M86 70c4-8 2-16 6-22" stroke="#B8924C" stroke-width="3" stroke-linecap="round" fill="none"/></svg>',
+      rice: '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="78" rx="38" ry="16" fill="#F3E9D4"/><ellipse cx="60" cy="70" rx="30" ry="12" fill="#EADFC3"/><circle cx="46" cy="68" r="3" fill="#0E5E5C"/><circle cx="60" cy="64" r="3" fill="#B8924C"/><circle cx="74" cy="68" r="3" fill="#0E5E5C"/></svg>',
+      dessert: '<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M40 55l20-30 20 30z" fill="#B8924C"/><rect x="30" y="55" width="60" height="30" rx="6" fill="#F3E9D4"/><circle cx="60" cy="55" r="5" fill="#0E5E5C"/></svg>'
+    };
+
+    function openCategory(id){
+      var section = document.getElementById(id);
+      if(!section) return;
+      modalBody.innerHTML = section.innerHTML;
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-locked');
+      modalBody.scrollTop = 0;
+    }
+
+    function closeModal(){
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-locked');
+    }
+
+    function openDish(itemEl){
+      var name  = itemEl.querySelector('.item-name');
+      var price = itemEl.querySelector('.item-price');
+      var desc  = itemEl.getAttribute('data-desc') || 'A Blue Nile kitchen favourite, prepared fresh to order.';
+      var icon  = itemEl.getAttribute('data-icon') || 'curry';
+
+      var nameText = name ? name.childNodes[0].textContent.trim() : '';
+      dishName.textContent  = nameText;
+      dishPrice.textContent = price ? price.textContent : '';
+      dishDesc.textContent  = desc;
+      dishImage.innerHTML   = ICONS[icon] || ICONS.curry;
+
+      dishOverlay.classList.add('open');
+      dishOverlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDish(){
+      dishOverlay.classList.remove('open');
+      dishOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    navLinks.forEach(function(link){
+      link.addEventListener('click', function(e){
+        e.preventDefault();
+        openCategory(link.getAttribute('data-target'));
+      });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+
+    overlay.addEventListener('click', function(e){
+      if(e.target === overlay) closeModal();
+    });
+
+    modalBody.addEventListener('click', function(e){
+      var itemEl = e.target.closest('.item');
+      if(itemEl && itemEl.querySelector('.item-name')){
+        openDish(itemEl);
+      }
+    });
+
+    dishBackBtn.addEventListener('click', closeDish);
+
+    dishOverlay.addEventListener('click', function(e){
+      if(e.target === dishOverlay) closeDish();
+    });
+
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){
+        if(dishOverlay.classList.contains('open')) closeDish();
+        else if(overlay.classList.contains('open')) closeModal();
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
